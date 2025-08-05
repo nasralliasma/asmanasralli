@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>formulaire</title>
+       <link rel="stylesheet" href="style.css">
+       <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    </head>
+
+<header>
+     <br>   <h1 style="text-align:center"><p style="color:pink;"></p>formulaire de demande de service</h1> 
+           revenir à la page d'acceuil<a href="index.html" target="blank"> monpremiersite</a> <br><br>
+</header>
+
+<body>
+<section>
+<form method="get"action="">
+
+<fieldset>
+    <legend>vos coordonnées</legend>
+    <label for="nom">votre nom:</label>
+<input type="text" name="nom" id="nom" 
+place holder="EX.Asma" size="30maxlongth="20">
+<br><br>
+<label for="prenom">votre prénom:</label>
+<input type="text" name="prenom" id="prenom"
+place holder="EX.Nasrally" size="30maxlongth="20">
+</fieldset>
+
+<fieldset>
+    <legend>langages</legend>
+    cochez les langages que vous préferez <br><br>
+    <input type="checkbox" name="HTML" id="HTML">
+    <label for="HTML">HTML</label><br><br>
+    <input type="checkbox" name="CSS" id="CSS">
+    <label for="CSS">CSS</label><br><br>
+    <input type="checkbox" name="JavaScript" id="JavaScript">
+    <label for="JavaScript">JavaScript</label><br><br>
+</fieldset>
+
+    <fieldset>  
+<legend>Age</legend>
+veuillez indiquer la tranche d'age dans laquelle vous vous situez: 
+<br>
+    <input type="radio" name="Age" value="moins 15" id="moins 15">
+    <label for="moins 15">moins de 15 ans</label><br><br>
+    <input type="radio" name="Age" value="15 a 25" id="15 a 25">
+    <label for="15 a 25">15-25 ans</label><br><br>
+    <input type="radio" name="Age" value="25 a 40" id="25 a 40">
+    <label for="25 a 40">25-40 ans</label><br><br>
+</fieldset>
+
+<fieldset>
+<legend>pays</legend>
+<!--une liste déroulante-->
+<label for="pays">Dans quel pays habitez-vous?</label>
+<select name="pays" id="pays">
+<option value="Tunisie">Tunisie</option>
+<option value="Palastine" selected>Palastine</option>
+<option value="Chine">Chine</option>
+<option value="France">France</option>
+</select>
+</fieldset>
+
+<fieldset>
+<legend>Demande</legend>
+<label for="demande">decrire les services que vous voulez reçevoir</label><br><br>
+<textarea name="demande" id="demande" rows="10" cols="70"></textarea>
+</fieldset> 
+  
+<button type="button" onclick="imprimerPDF()" style="background-color: pink;">envoyer
+</button>
+</form>
+</section>
+
+
+<script>
+    async function imprimerPDF() {
+        const { jsPDF } = window.jspdf;  
+      
+        const prenom = document.getElementById("prenom").value;
+        const nom = document.getElementById("nom").value;
+        const pays = document.getElementById("pays").value;
+        const demande = document.getElementById("demande").value;
+        const doc=new jsPDF();
+        doc.setFontSize(16);
+        doc.text(`prenom:${prenom}`,20,30);
+        doc.text(`nom:${nom}`,20,40);
+        doc.text(`pays:${pays}`,20,60);
+
+        //Gestion du texte multiligne
+        const texteFormat = doc.splitTextToSize(demande,200);
+        //insertion dans le pdf 
+       doc.text("votre demande est:",20,80);
+       doc.text(texteFormat,10,100);
+//imprimer le pdf
+const blob=doc.output("blob")
+//creer une url=adresse pour ce blob
+const pdfURL=URL.createObjectURL(blob);
+//ouvrir le pdf dans un nouvel onglet
+window.open(pdfURL,"-blank");
+}
+</script>
+</body>
+</html>
